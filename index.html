@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Studio — خدمات التصميم الإبداعي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --ink:#0B0C0F;
+  --ink2:#13141A;
+  --ink3:#1C1D26;
+  --ink4:#252633;
+  --ink5:#2E3040;
+  --cream:#F5F0E8;
+  --cream2:#EDE8DC;
+  --warm:#C8A96E;
+  --warm2:#E2C98A;
+  --warm3:#8A6F3E;
+  --electric:#00E5CC;
+  --electric2:#00B8A3;
+  --pop:#FF4757;
+  --txt:#F0ECE4;
+  --txt2:#9E9B94;
+  --txt3:#5C5A54;
+  --r:12px;
+  --r2:20px;
+}
+
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:var(--ink);
+  color:var(--txt);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* custom cursor */
+#cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--warm);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s,width 0.3s,height 0.3s,background 0.3s;
+  mix-blend-mode:difference;
+}
+#cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1.5px solid rgba(200,169,110,0.4);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform 0.15s ease,width 0.3s,height 0.3s,opacity 0.3s;
+}
+
+/* noise overlay */
+body::before{
+  content:'';position:fixed;inset:0;z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.4;pointer-events:none;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;height:68px;
+  background:rgba(11,12,15,0.85);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(200,169,110,0.1);
+}
+.nav-logo{
+  font-family:'Cairo',sans-serif;
+  font-size:1.4rem;font-weight:900;
+  letter-spacing:-0.5px;
+  background:linear-gradient(135deg,var(--warm2),var(--warm));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:2.5rem;}
+.nav-links a{
+  color:var(--txt2);text-decoration:none;
+  font-size:0.875rem;font-weight:500;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--warm);}
+.nav-cta{
+  background:linear-gradient(135deg,var(--warm),var(--warm3));
+  color:var(--ink);font-family:'Tajawal',sans-serif;
+  font-weight:700;font-size:0.875rem;
+  padding:9px 22px;border-radius:8px;
+  border:none;cursor:none;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,169,110,0.3);}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:68px 0 0;
+  position:relative;overflow:hidden;
+}
+
+/* animated bg blobs */
+.blob{
+  position:absolute;border-radius:50%;filter:blur(80px);
+  animation:float 8s ease-in-out infinite;
+  pointer-events:none;
+}
+.blob1{width:600px;height:600px;background:rgba(200,169,110,0.06);top:-100px;right:-200px;animation-delay:0s;}
+.blob2{width:400px;height:400px;background:rgba(0,229,204,0.04);bottom:-100px;left:-100px;animation-delay:3s;}
+.blob3{width:300px;height:300px;background:rgba(255,71,87,0.03);top:40%;left:40%;animation-delay:5s;}
+@keyframes float{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.05);}}
+
+.hero-content{
+  max-width:1200px;margin:0 auto;
+  padding:0 3rem;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;
+  position:relative;z-index:2;width:100%;
+}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(200,169,110,0.08);
+  border:1px solid rgba(200,169,110,0.2);
+  border-radius:100px;
+  padding:6px 16px 6px 10px;
+  font-size:0.78rem;color:var(--warm);
+  margin-bottom:1.75rem;
+  animation:fadeUp 0.7s ease both;
+}
+.hero-tag span{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--electric);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+.hero-title{
+  font-family:'Cairo',sans-serif;
+  font-size:clamp(2.8rem,5vw,4.2rem);
+  font-weight:900;line-height:1.1;
+  margin-bottom:1.5rem;
+  animation:fadeUp 0.7s 0.1s ease both;
+}
+.hero-title .line2{
+  background:linear-gradient(135deg,var(--warm2) 0%,var(--warm) 50%,var(--electric) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:200%;
+  animation:gradShift 4s ease infinite;
+}
+@keyframes gradShift{0%,100%{background-position:0%;}50%{background-position:100%;}}
+
+.hero-sub{
+  font-size:1.05rem;color:var(--txt2);
+  line-height:1.85;max-width:480px;
+  margin-bottom:2.5rem;
+  animation:fadeUp 0.7s 0.2s ease both;
+}
+
+.hero-btns{
+  display:flex;gap:12px;flex-wrap:wrap;
+  animation:fadeUp 0.7s 0.3s ease both;
+}
+.btn-primary{
+  padding:14px 32px;border-radius:10px;
+  background:linear-gradient(135deg,var(--warm),var(--warm3));
+  color:var(--ink);font-family:'Tajawal',sans-serif;
+  font-weight:700;font-size:1rem;border:none;
+  cursor:none;transition:all 0.2s;
+  box-shadow:0 4px 20px rgba(200,169,110,0.25);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(200,169,110,0.4);}
+.btn-outline{
+  padding:14px 28px;border-radius:10px;
+  background:transparent;
+  border:1px solid rgba(200,169,110,0.25);
+  color:var(--txt2);font-family:'Tajawal',sans-serif;
+  font-weight:600;font-size:1rem;cursor:none;
+  transition:all 0.2s;
+}
+.btn-outline:hover{border-color:var(--warm);color:var(--warm);}
+
+/* hero visual */
+.hero-visual{
+  position:relative;
+  animation:fadeUp 0.7s 0.2s ease both;
+}
+.hero-cards-stack{position:relative;height:420px;}
+
+.floating-card{
+  position:absolute;
+  background:var(--ink3);
+  border:1px solid rgba(200,169,110,0.12);
+  border-radius:var(--r2);
+  padding:1.5rem;
+  animation:cardFloat 6s ease-in-out infinite;
+}
+.fc1{
+  width:260px;top:0;right:0;
+  animation-delay:0s;
+}
+.fc2{
+  width:220px;top:120px;right:200px;
+  animation-delay:2s;
+  background:var(--ink2);
+  border-color:rgba(0,229,204,0.15);
+}
+.fc3{
+  width:200px;bottom:0;right:40px;
+  animation-delay:4s;
+}
+@keyframes cardFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+
+.card-label{font-size:0.72rem;color:var(--txt3);margin-bottom:0.5rem;letter-spacing:0.5px;text-transform:uppercase;}
+.card-val{font-family:'Cairo',sans-serif;font-size:1.6rem;font-weight:900;color:var(--warm2);}
+.card-sub{font-size:0.8rem;color:var(--txt2);margin-top:4px;}
+.card-icon{font-size:2rem;margin-bottom:0.75rem;}
+.card-bar{height:4px;background:var(--ink5);border-radius:2px;margin-top:1rem;overflow:hidden;}
+.card-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--warm3),var(--warm2));}
+
+.hero-nums{
+  display:flex;gap:2rem;margin-top:2.5rem;
+  animation:fadeUp 0.7s 0.4s ease both;
+}
+.h-num .n{font-family:'Cairo',sans-serif;font-size:1.8rem;font-weight:900;color:var(--warm);}
+.h-num .l{font-size:0.78rem;color:var(--txt3);margin-top:2px;}
+
+/* SECTION COMMONS */
+section{padding:7rem 3rem;max-width:1200px;margin:0 auto;}
+.sec-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:0.75rem;color:var(--warm);letter-spacing:1.5px;
+  text-transform:uppercase;font-weight:700;
+  margin-bottom:1rem;
+}
+.sec-eyebrow::before{content:'';width:24px;height:2px;background:var(--warm);}
+.sec-title{
+  font-family:'Cairo',sans-serif;
+  font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:900;line-height:1.15;
+  margin-bottom:1rem;
+}
+.sec-sub{color:var(--txt2);font-size:1rem;line-height:1.8;max-width:540px;}
+
+/* SERVICES */
+#services{padding-top:0;}
+.services-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem;}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+.svc-card{
+  background:var(--ink2);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:var(--r2);
+  padding:2rem;
+  position:relative;overflow:hidden;
+  transition:all 0.35s;
+  cursor:none;
+}
+.svc-card::after{
+  content:'';position:absolute;
+  bottom:-60px;right:-60px;
+  width:160px;height:160px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(200,169,110,0.07),transparent 70%);
+  transition:all 0.4s;
+}
+.svc-card:hover{
+  border-color:rgba(200,169,110,0.2);
+  transform:translateY(-4px);
+  box-shadow:0 24px 48px rgba(0,0,0,0.4);
+}
+.svc-card:hover::after{bottom:-20px;right:-20px;opacity:1;}
+.svc-card.wide{grid-column:span 2;}
+
+.svc-num{
+  font-family:'Cairo',sans-serif;
+  font-size:0.7rem;font-weight:700;
+  color:var(--warm3);letter-spacing:2px;
+  margin-bottom:1.25rem;
+}
+.svc-icon-wrap{
+  width:56px;height:56px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;margin-bottom:1.25rem;
+}
+.svc-icon-wrap.gold{background:rgba(200,169,110,0.1);}
+.svc-icon-wrap.teal{background:rgba(0,229,204,0.08);}
+.svc-icon-wrap.red{background:rgba(255,71,87,0.08);}
+.svc-icon-wrap.blue{background:rgba(100,130,255,0.08);}
+
+.svc-title{font-family:'Cairo',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:0.6rem;}
+.svc-desc{font-size:0.875rem;color:var(--txt2);line-height:1.8;}
+.svc-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.25rem;}
+.tag{
+  padding:4px 12px;border-radius:100px;
+  font-size:0.72rem;font-weight:600;
+  background:rgba(200,169,110,0.08);
+  border:1px solid rgba(200,169,110,0.12);
+  color:var(--warm);
+}
+.tag.teal-tag{background:rgba(0,229,204,0.06);border-color:rgba(0,229,204,0.12);color:var(--electric);}
+
+.svc-price{
+  margin-top:1.5rem;padding-top:1.25rem;
+  border-top:1px solid rgba(255,255,255,0.05);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.price-from{font-size:0.75rem;color:var(--txt3);}
+.price-val{font-family:'Cairo',sans-serif;font-size:1.3rem;font-weight:900;color:var(--warm2);}
+.svc-arr{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(200,169,110,0.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;transition:all 0.2s;color:var(--warm);
+}
+.svc-card:hover .svc-arr{background:var(--warm);color:var(--ink);transform:rotate(-45deg);}
+
+/* WIDE CARD LAYOUT */
+.svc-card.wide .inner{display:flex;gap:2rem;align-items:flex-start;}
+.svc-card.wide .inner .svc-content{flex:1;}
+.svc-card.wide .inner .svc-visual{
+  width:180px;height:140px;flex-shrink:0;
+  background:var(--ink4);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;
+}
+
+/* PROCESS */
+#process{background:none;}
+.process-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;margin-top:3rem;
+  position:relative;
+}
+.process-grid::before{
+  content:'';
+  position:absolute;top:28px;right:12.5%;left:12.5%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(200,169,110,0.3),transparent);
+}
+.step{text-align:center;padding:0 1rem;}
+.step-bubble{
+  width:56px;height:56px;
+  border-radius:50%;margin:0 auto 1.25rem;
+  display:flex;align-items:center;justify-content:center;
+  border:1.5px solid rgba(200,169,110,0.25);
+  background:var(--ink2);
+  font-family:'Cairo',sans-serif;
+  font-size:0.8rem;font-weight:700;color:var(--warm);
+  position:relative;z-index:2;
+}
+.step-title{font-weight:700;font-size:0.95rem;margin-bottom:0.5rem;}
+.step-desc{font-size:0.82rem;color:var(--txt2);line-height:1.7;}
+
+/* PRICING */
+.pricing-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-top:3rem;
+}
+.plan{
+  background:var(--ink2);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:var(--r2);padding:2rem;
+  position:relative;transition:all 0.3s;cursor:none;
+}
+.plan:hover{transform:translateY(-4px);}
+.plan.featured{
+  background:linear-gradient(145deg,rgba(200,169,110,0.08),rgba(0,229,204,0.03));
+  border:1.5px solid rgba(200,169,110,0.25);
+}
+.plan-badge{
+  position:absolute;top:-12px;right:50%;transform:translateX(50%);
+  background:linear-gradient(135deg,var(--warm),var(--warm3));
+  color:var(--ink);font-size:0.7rem;font-weight:700;
+  padding:4px 14px;border-radius:100px;white-space:nowrap;
+}
+.plan-name{font-size:0.8rem;color:var(--txt3);letter-spacing:1px;text-transform:uppercase;margin-bottom:0.75rem;font-weight:700;}
+.plan-price{
+  font-family:'Cairo',sans-serif;
+  font-size:2.4rem;font-weight:900;
+  color:var(--warm2);line-height:1;margin-bottom:0.4rem;
+}
+.plan-price span{font-size:1rem;color:var(--txt3);}
+.plan-desc{font-size:0.82rem;color:var(--txt2);margin-bottom:1.5rem;line-height:1.7;}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:1.75rem;}
+.plan-features li{
+  font-size:0.85rem;color:var(--txt2);
+  display:flex;align-items:center;gap:10px;
+}
+.plan-features li::before{
+  content:'✓';width:18px;height:18px;border-radius:50%;
+  background:rgba(200,169,110,0.1);color:var(--warm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.65rem;font-weight:700;flex-shrink:0;
+}
+.plan-btn{
+  width:100%;padding:12px;border-radius:10px;
+  font-family:'Tajawal',sans-serif;font-weight:700;font-size:0.9rem;
+  cursor:none;transition:all 0.2s;border:none;
+}
+.plan-btn.outline{background:transparent;border:1px solid rgba(200,169,110,0.2);color:var(--txt2);}
+.plan-btn.outline:hover{border-color:var(--warm);color:var(--warm);}
+.plan-btn.solid{background:linear-gradient(135deg,var(--warm),var(--warm3));color:var(--ink);}
+.plan-btn.solid:hover{box-shadow:0 8px 24px rgba(200,169,110,0.3);}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:3rem;}
+.testi{
+  background:var(--ink2);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:var(--r2);padding:1.75rem;
+  transition:border-color 0.3s;
+}
+.testi:hover{border-color:rgba(200,169,110,0.15);}
+.testi-stars{color:var(--warm);font-size:0.9rem;margin-bottom:1rem;letter-spacing:2px;}
+.testi-text{font-size:0.875rem;color:var(--txt2);line-height:1.85;margin-bottom:1.5rem;}
+.testi-author{display:flex;align-items:center;gap:10px;}
+.testi-av{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.8rem;font-weight:700;color:var(--ink);flex-shrink:0;
+}
+.testi-name{font-size:0.875rem;font-weight:700;}
+.testi-role{font-size:0.75rem;color:var(--txt3);}
+
+/* CTA CONTACT */
+#contact{
+  padding:5rem 3rem;
+  background:none;
+}
+.contact-box{
+  background:var(--ink2);
+  border:1px solid rgba(200,169,110,0.12);
+  border-radius:24px;
+  padding:4rem;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;
+  position:relative;overflow:hidden;
+}
+.contact-box::before{
+  content:'';position:absolute;
+  top:-100px;left:-100px;width:300px;height:300px;
+  background:radial-gradient(circle,rgba(200,169,110,0.06),transparent 70%);
+}
+.contact-title{
+  font-family:'Cairo',sans-serif;
+  font-size:2.2rem;font-weight:900;
+  line-height:1.2;margin-bottom:1rem;
+}
+.contact-title em{color:var(--warm);font-style:normal;}
+.contact-sub{color:var(--txt2);line-height:1.8;margin-bottom:2rem;font-size:0.95rem;}
+.contact-channels{display:flex;flex-direction:column;gap:12px;}
+.channel{
+  display:flex;align-items:center;gap:14px;
+  background:var(--ink3);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:12px;padding:1rem 1.25rem;
+  text-decoration:none;color:var(--txt);
+  transition:all 0.25s;cursor:none;
+}
+.channel:hover{border-color:rgba(200,169,110,0.2);transform:translateX(-4px);}
+.channel-icon{
+  width:44px;height:44px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;flex-shrink:0;
+}
+.channel-icon.wa{background:rgba(37,211,102,0.1);}
+.channel-icon.em{background:rgba(200,169,110,0.1);}
+.channel-name{font-weight:700;font-size:0.9rem;}
+.channel-val{font-size:0.8rem;color:var(--txt2);}
+.channel-arr{margin-right:auto;color:var(--txt3);font-size:0.9rem;}
+
+/* ORDER FORM */
+.order-form{display:flex;flex-direction:column;gap:14px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.f-group{display:flex;flex-direction:column;gap:6px;}
+.f-label{font-size:0.78rem;color:var(--txt3);font-weight:600;letter-spacing:0.5px;}
+.f-input{
+  background:var(--ink3);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:10px;padding:11px 14px;
+  color:var(--txt);font-family:'Tajawal',sans-serif;font-size:0.9rem;
+  outline:none;transition:border-color 0.2s;
+  text-align:right;
+}
+.f-input:focus{border-color:rgba(200,169,110,0.35);}
+.f-input::placeholder{color:var(--txt3);}
+select.f-input option{background:var(--ink2);}
+textarea.f-input{resize:none;height:90px;}
+.f-submit{
+  width:100%;padding:13px;border-radius:10px;
+  background:linear-gradient(135deg,var(--warm),var(--warm3));
+  color:var(--ink);font-family:'Tajawal',sans-serif;
+  font-weight:800;font-size:1rem;border:none;cursor:none;
+  transition:all 0.2s;box-shadow:0 4px 20px rgba(200,169,110,0.2);
+}
+.f-submit:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(200,169,110,0.35);}
+
+/* FOOTER */
+footer{
+  border-top:1px solid rgba(255,255,255,0.05);
+  padding:2rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{
+  font-family:'Cairo',sans-serif;font-size:1.1rem;font-weight:900;
+  background:linear-gradient(135deg,var(--warm2),var(--warm));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+footer p{font-size:0.78rem;color:var(--txt3);}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--ink3);border:1px solid rgba(200,169,110,0.3);
+  border-radius:10px;padding:12px 24px;font-size:0.875rem;
+  z-index:9999;transition:transform 0.3s;white-space:nowrap;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+@media(max-width:900px){
+  .hero-content{grid-template-columns:1fr;}
+  .hero-visual{display:none;}
+  .services-grid{grid-template-columns:1fr;}
+  .svc-card.wide{grid-column:span 1;}
+  .svc-card.wide .inner{flex-direction:column;}
+  .svc-card.wide .inner .svc-visual{display:none;}
+  .process-grid{grid-template-columns:1fr 1fr;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .testi-grid{grid-template-columns:1fr;}
+  .contact-box{grid-template-columns:1fr;padding:2rem;}
+  nav{padding:0 1.5rem;}
+  section{padding:5rem 1.5rem;}
+  #contact{padding:4rem 1.5rem;}
+  footer{padding:2rem 1.5rem;}
+  body{cursor:auto;}
+  #cursor,#cursor-ring{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Creative Studio</div>
+  <div class="nav-links">
+    <a href="#services">الخدمات</a>
+    <a href="#process">طريقة العمل</a>
+    <a href="#pricing">الأسعار</a>
+    <a href="#contact">تواصل</a>
+  </div>
+  <button class="nav-cta" onclick="scrollTo('#contact')">اطلب الآن ←</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-tag"><span></span> متاح للعمل الآن</div>
+      <h1 class="hero-title">
+        تصميم يجعل<br>
+        <span class="line2">علامتك لا تُنسى</span>
+      </h1>
+      <p class="hero-sub">
+        خدمات تصميم احترافية من شعارات وهوية بصرية، إلى محتوى سوشيال ميديا وفيديو — كل ما تحتاجه لتبرز في السوق.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollTo('#contact')">اطلب خدمتك الآن</button>
+        <button class="btn-outline" onclick="scrollTo('#services')">تصفح الخدمات</button>
+      </div>
+      <div class="hero-nums">
+        <div class="h-num"><div class="n">+150</div><div class="l">مشروع منجز</div></div>
+        <div class="h-num"><div class="n">+80</div><div class="l">عميل راضٍ</div></div>
+        <div class="h-num"><div class="n">5★</div><div class="l">تقييم العملاء</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-cards-stack">
+        <div class="floating-card fc1">
+          <div class="card-label">مشاريع هذا الشهر</div>
+          <div class="card-val">24</div>
+          <div class="card-sub">↑ 18% عن الشهر الماضي</div>
+          <div class="card-bar"><div class="card-bar-fill" style="width:78%"></div></div>
+        </div>
+        <div class="floating-card fc2">
+          <div class="card-icon">🎨</div>
+          <div class="card-label">الخدمة الأشهر</div>
+          <div style="font-weight:700;font-size:0.95rem;color:#00E5CC;">تصميم الشعارات</div>
+        </div>
+        <div class="floating-card fc3">
+          <div class="card-label">معدل التسليم</div>
+          <div class="card-val" style="font-size:1.3rem;">48 ساعة</div>
+          <div class="card-sub" style="color:#00E5CC;">⚡ سريع جداً</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="sec-eyebrow">خدماتي</div>
+      <div class="sec-title">ماذا أقدم لك؟</div>
+    </div>
+    <div class="sec-sub">كل خدمة مصممة بعناية لتحقق النتيجة التي تريدها</div>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="svc-card reveal">
+      <div class="svc-num">01</div>
+      <div class="svc-icon-wrap gold">🎨</div>
+      <div class="svc-title">تصميم الشعارات والهوية البصرية</div>
+      <div class="svc-desc">شعار احترافي يعكس شخصية علامتك التجارية، مع دليل هوية بصرية كامل يشمل الألوان والخطوط وقواعد الاستخدام.</div>
+      <div class="svc-tags">
+        <span class="tag">شعار</span>
+        <span class="tag">هوية بصرية</span>
+        <span class="tag">بطاقة عمل</span>
+      </div>
+      <div class="svc-price">
+        <div><div class="price-from">يبدأ من</div><div class="price-val">250,000.00 SDG</div></div>
+        <div class="svc-arr">←</div>
+      </div>
+    </div>
+
+    <div class="svc-card reveal">
+      <div class="svc-num">02</div>
+      <div class="svc-icon-wrap teal">📱</div>
+      <div class="svc-title">تصميم محتوى السوشيال ميديا</div>
+      <div class="svc-desc">بوستات وستوريات وكفرات احترافية لجميع المنصات — إنستغرام، تيك توك، فيسبوك — بأسلوب متناسق يقوي حضورك الرقمي.</div>
+      <div class="svc-tags">
+        <span class="tag teal-tag">إنستغرام</span>
+        <span class="tag teal-tag">فيسبوك</span>
+        <span class="tag teal-tag">تيك توك</span>
+      </div>
+      <div class="svc-price">
+        <div><div class="price-from">يبدأ من</div><div class="price-val">700,000.00 SDG</div></div>
+        <div class="svc-arr">←</div>
+      </div>
+    </div>
+
+    <div class="svc-card reveal">
+      <div class="svc-num">03</div>
+      <div class="svc-icon-wrap red">🎬</div>
+      <div class="svc-title">تعديل الفيديو والموشن جرافيك</div>
+      <div class="svc-desc">مونتاج احترافي لفيديوهاتك مع إضافة مؤثرات بصرية وموسيقى. فيديوهات إعلانية وموشن جرافيك تسويقي يشد الانتباه.</div>
+      <div class="svc-tags">
+        <span class="tag">مونتاج</span>
+        <span class="tag">موشن جرافيك</span>
+        <span class="tag">إعلان</span>
+      </div>
+      <div class="svc-price">
+        <div><div class="price-from">يبدأ من</div><div class="price-val">500,000.00 SDG</div></div>
+        <div class="svc-arr">←</div>
+      </div>
+    </div>
+
+    <div class="svc-card reveal">
+      <div class="svc-num">04</div>
+      <div class="svc-icon-wrap blue">💻</div>
+      <div class="svc-title">تصميم المواقع والتطبيقات</div>
+      <div class="svc-desc">واجهات مستخدم عصرية وجذابة لمواقع الويب والتطبيقات. تصميم UI/UX يجمع بين الجمال والوظيفة.</div>
+      <div class="svc-tags">
+        <span class="tag">UI/UX</span>
+        <span class="tag">موقع ويب</span>
+        <span class="tag">تطبيق</span>
+      </div>
+      <div class="svc-price">
+        <div><div class="price-from">يبدأ من</div><div class="price-val">1,250,000.00 SDG</div></div>
+        <div class="svc-arr">←</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" style="max-width:1200px;">
+  <div style="text-align:center;margin-bottom:1rem;" class="reveal">
+    <div class="sec-eyebrow" style="justify-content:center;">طريقة العمل</div>
+    <div class="sec-title">من الفكرة إلى التسليم</div>
+  </div>
+  <div class="process-grid">
+    <div class="step reveal">
+      <div class="step-bubble">01</div>
+      <div class="step-title">تواصل معي</div>
+      <div class="step-desc">أرسل لي عبر واتساب أو الإيميل وأخبرني بفكرتك ومتطلباتك</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-bubble">02</div>
+      <div class="step-title">نناقش التفاصيل</div>
+      <div class="step-desc">نتحدث عن المشروع ونحدد الأسلوب والجدول الزمني والميزانية</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-bubble">03</div>
+      <div class="step-title">أبدأ التصميم</div>
+      <div class="step-desc">أقدم لك المقترح الأول مع إمكانية التعديل حتى ترضى 100%</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-bubble">04</div>
+      <div class="step-title">التسليم النهائي</div>
+      <div class="step-desc">أسلم لك الملفات بجميع الصيغ المطلوبة وتدفع فقط بعد رضاك</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="max-width:1200px;">
+  <div class="reveal" style="margin-bottom:0;">
+    <div class="sec-eyebrow">الأسعار</div>
+    <div class="sec-title">باقات واضحة وبدون مفاجآت</div>
+    <div class="sec-sub">اختر الباقة المناسبة لك، أو تواصل معي لباقة مخصصة</div>
+  </div>
+  <div class="pricing-grid">
+    <div class="plan reveal">
+      <div class="plan-name">الأساسية</div>
+      <div class="plan-price">150,000.00 <span>SDG</span></div>
+      <div class="plan-desc">مثالية للمشاريع الصغيرة والشركات الناشئة</div>
+      <ul class="plan-features">
+        <li>تصميم شعار واحد</li>
+        <li>3 مقترحات أولية</li>
+        <li>تعديلان مجانيان</li>
+        <li>ملفات PNG و SVG</li>
+        <li>تسليم خلال 3 أيام</li>
+      </ul>
+      <button class="plan-btn outline" onclick="scrollTo('#contact')">اطلب الآن</button>
+    </div>
+
+    <div class="plan featured reveal">
+      <div class="plan-badge">الأكثر طلباً</div>
+      <div class="plan-name">الاحترافية</div>
+      <div class="plan-price">1,250,000.00 <span>SDG</span></div>
+      <div class="plan-desc">كامل ما تحتاجه لهوية تجارية متكاملة</div>
+      <ul class="plan-features">
+        <li>شعار + هوية بصرية كاملة</li>
+        <li>5 مقترحات أولية</li>
+        <li>تعديلات غير محدودة</li>
+        <li>جميع صيغ الملفات</li>
+        <li>بطاقة عمل وورق رسائل</li>
+        <li>تسليم خلال 5 أيام</li>
+      </ul>
+      <button class="plan-btn solid" onclick="scrollTo('#contact')">اطلب الآن</button>
+    </div>
+
+    <div class="plan reveal">
+      <div class="plan-name">المتكاملة</div>
+      <div class="plan-price">2000,000.00 <span>SDG</span></div>
+      <div class="plan-desc">حل شامل للشركات التي تريد حضوراً رقمياً قوياً</div>
+      <ul class="plan-features">
+        <li>كل ما في الاحترافية</li>
+        <li>تصميم موقع ويب</li>
+        <li>محتوى سوشيال ميديا (شهر)</li>
+        <li>فيديو تعريفي للشركة</li>
+        <li>دعم مستمر لشهر</li>
+        <li>تسليم خلال أسبوعين</li>
+      </ul>
+      <button class="plan-btn outline" onclick="scrollTo('#contact')">اطلب الآن</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="max-width:1200px;padding-top:0;">
+  <div class="reveal">
+    <div class="sec-eyebrow">آراء العملاء</div>
+    <div class="sec-title">ماذا يقول من عملوا معي</div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">شعار الشركة طلع أحسن من اللي تصورته. الكابتن فاهم الفكرة من أول كلام وسلم في الوقت المحدد. شكراً جزيلاً!</div>
+      <div class="testi-author">
+        <div class="testi-av" style="background:rgba(200,169,110,0.15);color:var(--warm);">أح</div>
+        <div><div class="testi-name">أحمد حسن</div><div class="testi-role">صاحب مطعم، الخرطوم</div></div>
+      </div>
+    </div>
+    <div class="testi reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">عملت معاه تصميم بوستات السوشيال ميديا وكانت النتيجة رهيبة. زاد تفاعل الصفحة بشكل ملحوظ جداً. أنصح بيه لأي حد.</div>
+      <div class="testi-author">
+        <div class="testi-av" style="background:rgba(0,229,204,0.1);color:var(--electric);">سم</div>
+        <div><div class="testi-name">هويدة يوسف</div><div class="testi-role">صاحبة متجر إلكتروني</div></div>
+      </div>
+    </div>
+    <div class="testi reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">موقع الشركة طلع احترافي جداً، العملاء انبهروا منه. سعر معقول وجودة عالية.  حأتعامل معاه مرة ثانية بالتأكيد.</div>
+      <div class="testi-author">
+        <div class="testi-av" style="background:rgba(255,71,87,0.1);color:var(--pop);">من</div>
+        <div><div class="testi-name">خديجة ضيف الله</div><div class="testi-role">مديرة تسويق</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact" style="max-width:1200px;margin:0 auto;">
+  <div class="contact-box reveal">
+    <div>
+      <div class="sec-eyebrow">تواصل معي</div>
+      <div class="contact-title">جاهز لتحويل<br><em>فكرتك لواقع؟</em></div>
+      <div class="contact-sub">تواصل معي مباشرة عبر واتساب أو الإيميل وأجاوبك في أقل من ساعة.</div>
+      <div class="contact-channels">
+        <a class="channel" href="https://wa.me/249113555487" target="_blank">
+          <div class="channel-icon wa">💬</div>
+          <div><div class="channel-name">واتساب</div><div class="channel-val">249113555487</div></div>
+          <div class="channel-arr">←</div>
+        </a>
+        <a class="channel" href="mailto:abudbaker87@gmail.com">
+          <div class="channel-icon em">📧</div>
+          <div><div class="channel-name">البريد الإلكتروني</div><div class="channel-val">abudbaker87@gmail.com</div></div>
+          <div class="channel-arr">←</div>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:0.85rem;font-weight:700;margin-bottom:1.25rem;color:var(--txt2);">أو اترك طلبك هنا وأتواصل معك:</div>
+      <div class="order-form">
+        <div class="form-row">
+          <div class="f-group">
+            <label class="f-label">الاسم</label>
+            <input class="f-input" type="text" placeholder="اسمك" id="f-name"/>
+          </div>
+          <div class="f-group">
+            <label class="f-label">الهاتف</label>
+            <input class="f-input" type="tel" placeholder="09XXXXXXXX" id="f-phone"/>
+          </div>
+        </div>
+        <div class="f-group">
+          <label class="f-label">نوع الخدمة</label>
+          <select class="f-input" id="f-service">
+            <option value="">اختر الخدمة</option>
+            <option>تصميم شعار وهوية بصرية</option>
+            <option>محتوى سوشيال ميديا</option>
+            <option>تعديل فيديو وموشن جرافيك</option>
+            <option>تصميم موقع أو تطبيق</option>
+            <option>باقة متكاملة</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label class="f-label">تفاصيل مشروعك</label>
+          <textarea class="f-input" placeholder="أخبرني عن فكرتك..." id="f-msg"></textarea>
+        </div>
+        <button class="f-submit" onclick="submitOrder()">إرسال الطلب ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Creative Studio</div>
+  <p>جميع الحقوق محفوظة © DOOLY- 2025 — الخرطوم، السودان</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// cursor
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  rx+=(e.clientX-rx)*0.12;ry+=(e.clientY-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+});
+document.querySelectorAll('button,a,.svc-card,.plan,.channel,.testi').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='20px';cur.style.height='20px';ring.style.width='60px';ring.style.height='60px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='12px';cur.style.height='12px';ring.style.width='36px';ring.style.height='36px';});
+});
+
+// smooth scroll
+function scrollTo(sel){
+  const el=document.querySelector(sel);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// reveal on scroll
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// toast
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// submit
+function submitOrder(){
+  const n=document.getElementById('f-name').value.trim();
+  const p=document.getElementById('f-phone').value.trim();
+  const s=document.getElementById('f-service').value;
+  const m=document.getElementById('f-msg').value.trim();
+  if(!n||!p||!s){showToast('⚠️ رجاءً اكمل الحقول المطلوبة');return;}
+  const msg=`طلب جديد من الموقع!\nالاسم: ${n}\nالهاتف: ${p}\nالخدمة: ${s}\nالتفاصيل: ${m}`;
+  const wa=`https://wa.me/249961290235?text=${encodeURIComponent(msg)}`;
+  window.open(wa,'_blank');
+  document.getElementById('f-name').value='';
+  document.getElementById('f-phone').value='';
+  document.getElementById('f-service').value='';
+  document.getElementById('f-msg').value='';
+  showToast('✅ شكراً! جاري فتح واتساب...');
+}
+</script>
+</body>
+</html>
